@@ -1774,6 +1774,38 @@ function show_info_work(){
   report_div.appendChild(config);
 }
 
+const OSMTileLayer = L.TileLayer.extend({
+    createTile: function(coords, done) {
+        const tile = document.createElement('img');
+        const url = this.getTileUrl(coords);
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', url);
+        xhr.responseType = 'blob';
+        xhr.setRequestHeader(
+            'X-Requested-With',
+            'Comp3D/1.0'
+        );
+        xhr.onload = function() {
+            if (xhr.status === 200) {
+                tile.src = URL.createObjectURL(xhr.response);
+                tile.onload = function() {
+                    URL.revokeObjectURL(tile.src);
+                    done(null, tile);
+                };
+                tile.onerror = function() {
+                    done(new Error('Tile error'), tile);
+                };
+            } else {
+                done(new Error('HTTP ' + xhr.status), tile);
+            }
+        };
+        xhr.onerror = function() {
+            done(new Error('Network error'), tile);
+        };
+        xhr.send();
+        return tile;
+    }
+});
 //------------------------------------------------------------------------------
 //--------------- Map function
 //------------------------------------------------------------------------------
@@ -1822,11 +1854,14 @@ function createMap(){
       key="coord_compensated_latlong"
       if (!data["computation"]["compensation_done"])
         key="coord_init_latlong";
-      /*L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 35,
+      new OSMTileLayer(
+        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {
             attribution: '&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+            maxZoom: 35,
             opacity: 0.6
-          }).addTo(mymap);*/
+        }
+      ).addTo(mymap);
   }else{
       mymap = L.map('mapid',{crs: L.CRS.Simple, minZoom: -10});
   }
