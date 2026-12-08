@@ -227,7 +227,7 @@ void Tests_NonReg::test_kernel()
 {
     std::cout<<"\nPrepare test_kernel"<<std::endl;
     std::string refFile="./data/kernel/ex_ref.comp";
-    std::string refMD5="5d328b2ea406231978c8ba8098f81e09";
+    std::string refMD5="df10d7c47b979bc103b47282f7c5cc76";
 
     test_template(refFile, refMD5,false);
 }
@@ -338,7 +338,7 @@ void Tests_NonReg::test_syntax_error2()
 {
     std::cout<<"\nPrepare test_syntax_error2"<<std::endl;
     std::string refFile="./data/syntax_error2/ex_ref.comp";
-    std::string refMD5="1b836bc4c6df8a68127c05dc6f945d50";
+    std::string refMD5="cdc3d2c8921622710b6663a9cb1b2dbc";
 
     test_template(refFile, refMD5,false);
 }

@@ -1,10 +1,11 @@
 data=
 {
-	"COMP3D_COMMIT" : "v5.22-8-g8f129107",
-	"COMP3D_COPYRIGHT" : "Copyright 1992-2024 IGN France",
-	"COMP3D_LICENSE" : "Licensed for tests only",
-	"COMP3D_OPTIONS" : "QT SIM ",
-	"COMP3D_VERSION" : "COMP3D v5.23dev-linux",
+	"COMP3D_COMMIT" : "v5.24beta3-1-gf2c08294-dirty",
+	"COMP3D_COPYRIGHT" : "Copyright 1992-2024 IGN France www.ign.fr",
+	"COMP3D_LICENSE" : "Provided with absolutely no warranty, under GPLv3 license",
+	"COMP3D_OPTIONS" : "QT RES ",
+	"COMP3D_REPO" : "https://github.com/IGNF/Comp3D",
+	"COMP3D_VERSION" : "COMP3D v5.24dev-PROJ 9.4.0-linux",
 	"all_data_files" : 
 	{
 		"0" : "ex.cor",
@@ -46,8 +47,8 @@ data=
 			"min" : null
 		},
 		"compensation_done" : false,
-		"computation_duration" : "00:00:00.000752",
-		"computation_start" : "2024-May-13 12:05:33.585915",
+		"computation_duration" : "00:00:00.000820",
+		"computation_start" : "2026-Dec-08 14:52:26.898404",
 		"internal_constraints" : false,
 		"internal_constraints_obs" : [],
 		"interrupted" : true,
@@ -55,31 +56,16 @@ data=
 		"kernel" : 
 		[
 			{
-				"a_z" : 
-				{
-					"num_pt" : 0,
-					"val" : 0.99999999999878442
-				},
-				"b_z" : 
-				{
-					"num_pt" : 1,
-					"val" : 1.0000000000000124
-				},
-				"c_z" : 
+				"c_x" : 
 				{
 					"num_pt" : 2,
 					"val" : 1.0
 				}
 			},
 			{
-				"a_y" : 
+				"c_y" : 
 				{
-					"num_pt" : 0,
-					"val" : 1.0
-				},
-				"b_y" : 
-				{
-					"num_pt" : 1,
+					"num_pt" : 2,
 					"val" : 1.0
 				}
 			},
@@ -96,16 +82,14 @@ data=
 				}
 			},
 			{
-				"c_x" : 
+				"a_y" : 
 				{
-					"num_pt" : 2,
+					"num_pt" : 0,
 					"val" : 1.0
-				}
-			},
-			{
-				"c_y" : 
+				},
+				"b_y" : 
 				{
-					"num_pt" : 2,
+					"num_pt" : 1,
 					"val" : 1.0
 				}
 			},
@@ -120,9 +104,26 @@ data=
 					"num_pt" : 1,
 					"val" : 1.0
 				}
+			},
+			{
+				"a_z" : 
+				{
+					"num_pt" : 0,
+					"val" : 0.99999999999878442
+				},
+				"b_z" : 
+				{
+					"num_pt" : 1,
+					"val" : 1.0000000000000124
+				},
+				"c_z" : 
+				{
+					"num_pt" : 2,
+					"val" : 1.0
+				}
 			}
 		],
-		"messages_computation" : "<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;Linear application rank deficiency or imbalanced matrix (6 constraints are missing)!</font><br/>\n<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;Kernel base:</font><br/>\n<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\u2022 b_z + c_z + a_z </font><br/>\n<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\u2022 a_y + b_y </font><br/>\n<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\u2022 a_x + 0.1*b_G0_1 </font><br/>\n<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\u2022 c_x </font><br/>\n<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\u2022 c_y </font><br/>\n<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\u2022 b_x - 0.1*b_G0_1 </font><br/>\n<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;The system has infinite solutions!</font><br/>\n<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;Normal matrix stability test failed!</font><br/>\n<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;Error during computation.</font><br/>\n",
+		"messages_computation" : "<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;Linear application rank deficiency or imbalanced matrix (6 constraints are missing)!</font><br/>\n<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;Kernel base:</font><br/>\n<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\u2022 c_x </font><br/>\n<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\u2022 c_y </font><br/>\n<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\u2022 a_x + 0.1*b_G0_1 </font><br/>\n<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\u2022 a_y + b_y </font><br/>\n<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\u2022 b_x - 0.1*b_G0_1 </font><br/>\n<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;\u2022 b_z + c_z + a_z </font><br/>\n<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;The system has infinite solutions!</font><br/>\n<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;Normal matrix stability test failed!</font><br/>\n<font color=red>&nbsp;&nbsp;&nbsp;&nbsp;Error during computation.</font><br/>\n",
 		"messages_read_config" : "",
 		"messages_read_data" : "Reading COR...<br/>\nRead file ex.cor...<br/>\nReading OBS...<br/>\nRead file ex.obs...<br/>\nPoints setting...<br/>\nRead data finished.<br/>\nAll points are initialized.<br/>\nVertical deflection not used.<br/>\n",
 		"messages_set_least_squares" : "",
@@ -152,7 +153,7 @@ data=
 		"rank_deficiency" : 6,
 		"sigma_0_final" : null,
 		"sigma_0_init" : null,
-		"solver_name" : "N5Eigen8SparseQRINS_12SparseMatrixIdLi0EiEENS_15NaturalOrderingIiEEEE",
+		"solver_name" : "N5Eigen14SimplicialLDLTINS_12SparseMatrixIdLi0EiEELi1ENS_11AMDOrderingIiEEEE",
 		"unit_name" : "g",
 		"use_vertical_deflection" : false
 	},
