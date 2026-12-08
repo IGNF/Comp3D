@@ -15,8 +15,8 @@ permissions:
   packages: write
 
 env:
-  PROJ_URL: https://download.osgeo.org/proj/proj-9.3.1.tar.gz
-  PROJ_INSTALL: /usr/local/proj93
+  PROJ_URL: https://download.osgeo.org/proj/proj-9.6.2.tar.gz
+  PROJ_INSTALL: /usr/local/proj96
   PROJDATA_URL: https://download.osgeo.org/proj/proj-datumgrid-1.8.zip
 
 jobs:

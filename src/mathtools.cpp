@@ -126,6 +126,8 @@ bool arc_cartesian(tdouble Xa,tdouble Ya,tdouble Xb,tdouble Yb,tdouble &C, tdoub
 //Nouvelle formule Janvier 1994
 tdouble azimuth(tdouble Xa,tdouble Ya,tdouble Xb,tdouble Yb,tdouble C,tdouble radius)
 {
+    if ((fabs(Xa-Xb)<MINIMAL_DIVIDER)&&(fabs(Ya-Yb)<MINIMAL_DIVIDER))
+        return Project::theone()->projection.getStereoMeridianConvergence( {Xa, Ya, 0.} );
     tdouble Za = sqrt(1-sqr(Xa/radius)-sqr(Ya/radius));
     tdouble Zb = sqrt(1-sqr(Xb/radius)-sqr(Yb/radius));
     return atan2(Xb-C*Xa,Yb*Za-Ya*Zb) + Project::theone()->projection.getStereoMeridianConvergence( {Xa, Ya, 0.} );

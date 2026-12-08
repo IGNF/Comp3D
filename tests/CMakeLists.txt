@@ -41,7 +41,7 @@ find_package(Eigen3 REQUIRED NO_MODULE)
 
 # Boost
 set (BOOST_VERSION_MIN 1.60.0)
-set (BOOST_COMPONENTS system date_time graph)
+set (BOOST_COMPONENTS date_time graph)
 if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS "9")
   list(APPEND BOOST_COMPONENTS filesystem)
 endif()

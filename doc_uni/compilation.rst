@@ -25,7 +25,7 @@ The main tools used for its compilation are:
 GNU/Linux
 ---------
 
-All the GNU/Linux commands are described for **Ubuntu 22.04**.
+All the GNU/Linux commands are described for **Ubuntu 24.04**.
 
 Packages
 ~~~~~~~~
@@ -33,12 +33,12 @@ Packages
 .. code-block:: bash
 
     sudo apt install cmake libboost-all-dev qttools5-dev-tools qtbase5-dev \
-                     libeigen3-dev libclang-common-11-dev qttools5-dev
+                     libeigen3-dev qttools5-dev
 
 Proj
 ~~~~
 
-LibProj version is fixed to 9.3, installed into ``/usr/local/proj93/``.
+LibProj version is fixed to 9.6, installed into ``/usr/local/proj96/``.
  
 Download grids:
 
@@ -49,10 +49,10 @@ Download grids:
 
 .. code-block:: bash
 
-    sudo mkdir -p /usr/local/proj93/share/proj/
-    sudo cp proj-data/* /usr/local/proj93/share/proj/
+    sudo mkdir -p /usr/local/proj96/share/proj/
+    sudo cp proj-data/* /usr/local/proj96/share/proj/
   
-Compile proj-9.3 :
+Compile proj-9.6 :
 
 .. code-block:: bash
 
@@ -60,12 +60,12 @@ Compile proj-9.3 :
 
 .. code-block:: bash
 
-    wget https://download.osgeo.org/proj/proj-9.3.1.tar.gz
-    tar -xf proj-9.3.1.tar.gz
-    cd proj-9.3.1
+    wget https://download.osgeo.org/proj/proj-9.6.2.tar.gz
+    tar -xf proj-9.6.2.tar.gz
+    cd proj-9.6.2
     mkdir build
     cd build
-    cmake .. -DBUILD_SHARED_LIBS=OFF -DBUILD_PROJSYNC=OFF  -DENABLE_CURL=OFF -DENABLE_TIFF=OFF -DBUILD_TESTING=OFF -DCMAKE_INSTALL_PREFIX=/usr/local/proj93
+    cmake .. -DBUILD_SHARED_LIBS=OFF -DBUILD_PROJSYNC=OFF  -DENABLE_CURL=OFF -DENABLE_TIFF=OFF -DBUILD_TESTING=OFF -DCMAKE_INSTALL_PREFIX=/usr/local/proj96
     make
 
 .. code-block:: bash
@@ -82,7 +82,7 @@ Configure Comp3D
     cd Comp3D
     mkdir build
     cd build
-    cmake .. -DPROJ_DATA_LOCAL_PATH=/usr/local/proj93/share/proj
+    cmake .. -DPROJ_DATA_LOCAL_PATH=/usr/local/proj96/share/proj
 
 
 Configure tests
