@@ -1208,8 +1208,29 @@ void LeastSquares::kernelMessage()
     Project::theInfo()->error(INFO_LS,1,
                               QT_TRANSLATE_NOOP("QObject","Kernel base:"));
 
+    std::vector<std::pair<tdouble, int>> cols_order; // to sort columns, function of its parameters, to avoid random order
+    // first=colum score (for each significant index, score=score*100+(index+1)*fabs(value)), second = initial column index
+    // score are inversed, to have first the vectors with fewer params, ordered by param index and value
+
     for (int j=0;j<AtPA_kernel.cols();j++)
     {
+        cols_order.push_back({0., j});
+        for (int i=0;i<AtPA_kernel.rows();i++)
+        {
+            tdouble val=AtPA_kernel(i,j);
+            if (fabs(val)>0.0001)
+            {
+                cols_order[j].first = cols_order[j].first*100 + (i+1)*fabs(val);
+            }
+        }
+        cols_order[j].first = 1./cols_order[j].first; // inverse order
+    }
+
+    std::sort(cols_order.begin(),cols_order.end(),compare_kern_val);
+
+    for (unsigned int jj=0;jj<cols_order.size();jj++)
+    {
+        int j = cols_order[jj].second;
         std::ostringstream oss;
         oss.precision(2);
         Json::Value kernelVector;
