@@ -23,7 +23,7 @@ jobs:
 
   build_doc:
     if: true
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       comp3dversion: ${{ steps.do-build-doc.outputs.comp3dversion }}
     steps:
@@ -48,7 +48,7 @@ jobs:
 
   build_linux:
     if: true
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: build_doc
 
     steps:
