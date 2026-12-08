@@ -93,7 +93,7 @@ Configure tests
     cd tests
     mkdir build
     cd build
-    cmake ..
+    cmake .. -DPROJ_DATA_LOCAL_PATH=/usr/local/proj96/share/proj
 
 
 .. _setupwin:
